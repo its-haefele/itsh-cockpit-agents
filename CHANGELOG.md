@@ -4,6 +4,12 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.59.0] – 2026-12-02
+### Hinzugefügt
+- **Snaps aktualisieren:** In der Update-Kachel gibt es bei offenen Snap-Updates (nur Linux) den Knopf „Alle Snaps aktualisieren“ (Recht „Jobs“ + 2FA). Neue Job-Art `snap_refresh_all`, der Agent führt `snap refresh` aus und schickt danach ein neues Inventar. Agents unter 0.59.0 bekommen einen Hinweis statt des Knopfs. Migration 0063 (`jobs_type_check`). Anlass: DMZ253 brauchte `snap refresh` von Hand.
+- **Zertifikatsfehler des Agents:** Scheitert die Verbindung mit „certificate signed by unknown authority“ (z. B. ISRG Root X2 nach einem `ca-certificates`-Update abgeschaltet), schreibt der Agent einmal je Fehlerphase einen Hinweis mit Abhilfe ins Log und in `status`. Nach Wiederkontakt meldet er Beginn und Ende der Phase sofort mit einem Bericht; die Systemseite zeigt sie in der Agent-Kachel. `doku/Betrieb.md` 7b um `dpkg-reconfigure ca-certificates` ergänzt.
+- **Windows-Anzeigeversion:** Der Agent meldet `DisplayVersion` (z. B. „24H2“); Systemübersicht und Systemseite zeigen „Windows 11 Pro 24H2 (10.0.26300)“.
+
 ## [0.57.5] – 2026-12-02
 ### Behoben
 - **Virenschutz unter Windows Server 2025:** Server 2025 hat den Security-Center-Namespace, meldet darin aber keine Produkte. Der Agent hat Defender deshalb nicht angezeigt und fälschlich „No active antivirus protection“ gemeldet. Ist das Security Center leer und Defender vorhanden, wird Defender jetzt wie auf anderen Servern über `Get-MpComputerStatus` angezeigt.
