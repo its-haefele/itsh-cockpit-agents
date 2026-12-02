@@ -4,6 +4,13 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.57.5] – 2026-12-02
+### Behoben
+- **Virenschutz unter Windows Server 2025:** Server 2025 hat den Security-Center-Namespace, meldet darin aber keine Produkte. Der Agent hat Defender deshalb nicht angezeigt und fälschlich „No active antivirus protection“ gemeldet. Ist das Security Center leer und Defender vorhanden, wird Defender jetzt wie auf anderen Servern über `Get-MpComputerStatus` angezeigt.
+- **RustDesk-Installation unter Windows meldete „failed“, obwohl RustDesk installiert war:** `--silent-install` beendet sich, bevor die Dateien liegen; die Versionsprüfung kam zu früh („installed version unknown“), die Grundkonfiguration wurde dadurch nicht gesetzt. Der Agent wartet jetzt bis zu 3 Minuten auf die erwartete Version. Auf betroffenen Systemen die Installation einmal wiederholen – sie meldet „bereits installiert“ und setzt die Konfiguration.
+- **Chocolatey installieren schlug fehl („unexpected publisher“):** Chocolatey 2.7.5 ist mit einem neuen Zertifikat signiert, dessen Organisation „Chocolatey Software, Inc“ ohne Punkt heißt. Beide Schreibweisen werden jetzt exakt akzeptiert.
+- **Windows Updates blieben in den Windows-Einstellungen sichtbar:** Nach der Installation über das Cockpit fordert der Agent eine neue Suche des Update Orchestrators an (`UsoClient StartScan`), damit die Einstellungen-App die installierten Updates nicht mehr anbietet.
+
 ## [0.55.0] – 2026-11-27
 ### Hinzugefügt
 - **SSH-Schlüssel auf dem System erkennen:** Der Agent meldet beim Inventar die SHA256-Fingerabdrücke der Schlüssel in der Schlüsseldatei des gespeicherten SSH-Benutzers (Linux `~/.ssh/authorized_keys` aus `/etc/passwd`, nie root; Windows `administrators_authorized_keys` für Administratoren, sonst `C:\Users\<Benutzer>\.ssh\authorized_keys`). Datenschutz: nur Fingerabdrücke, kein Schlüsselmaterial, keine Kommentare oder Optionen. Nur lesend und link-sicher (Linux `openat` mit `O_NOFOLLOW`, Datei erst per `O_PATH` geprüft – regulär, ein Link, Eigentümer Benutzer oder root – dann mit `O_NONBLOCK` gelesen; Windows ohne Reparse-Punkte), höchstens 256 KB und 200 Schlüssel, Zeitgrenze 30 s; Fehler nur als Zustand. Der Server sendet dafür den SSH-Benutzer im Poll (`sshUser`, nie root) und bereinigt die gemeldeten Felder. Agent-Paket 0.55.0 nötig, ältere Agents zeigen nichts Neues.
