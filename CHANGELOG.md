@@ -4,6 +4,14 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.59.2] – 2026-12-03
+### Behoben
+- **Zertifikatsfehler-Phase des Agents (aus 0.59.0):**
+  - Startet der Agent neu, während die Phase noch läuft, schreibt er den Hinweis mit Abhilfe erneut ins Log (mit Beginn der Phase).
+  - Eine beendete, noch nicht gemeldete Phase geht nach einem Neustart sofort mit einem Bericht raus statt erst mit dem Tagesbericht.
+  - Beginnt eine neue Phase, bevor die vorige gemeldet ist, setzt sie die vorige fort (Beginn bleibt). Bisher überschrieb sie die ältere, die dann nie beim Server ankam.
+  - Scheitert der Sofort-Bericht nach Wiederkontakt beim Sammeln, versucht der Agent es nach 1/5/15/60 Minuten erneut statt erst mit dem Tagesbericht.
+
 ## [0.59.0] – 2026-12-02
 ### Hinzugefügt
 - **Snaps aktualisieren:** In der Update-Kachel gibt es bei offenen Snap-Updates (nur Linux) den Knopf „Alle Snaps aktualisieren“ (Recht „Jobs“ + 2FA). Neue Job-Art `snap_refresh_all`, der Agent führt `snap refresh` aus und schickt danach ein neues Inventar. Agents unter 0.59.0 bekommen einen Hinweis statt des Knopfs. Migration 0063 (`jobs_type_check`). Anlass: DMZ253 brauchte `snap refresh` von Hand.
