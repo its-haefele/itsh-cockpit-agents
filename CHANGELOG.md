@@ -4,6 +4,24 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.61.0] – 2026-12-04
+### Neu
+- **Webterminal:** Ein Terminal im Browser auf Systemen mit SSH-Dienst (Linux, Windows mit OpenSSH).
+  - Schalter „Webterminal: an/aus“ je System (Globaler Admin und Kunden-Admin, mit 2FA, Standard aus) und Knopf „Webterminal öffnen“ in der Fernwartungs-Kachel; Darstellung mit xterm.js.
+  - Das Cockpit ist der SSH-Client; der Agent (ab 0.61.0) tunnelt nur zu `127.0.0.1:<eigener SSH-Port>`. Angemeldet wird ausschließlich mit dem eigenen Cockpit-Schlüssel des Benutzers; der Host-Schlüssel des Systems muss zum gemeldeten Inventar passen.
+  - Grenzen: 2 Sitzungen je System, 20 insgesamt, Ende nach 15 Minuten Leerlauf bzw. höchstens 2 Stunden.
+  - Die Sitzung endet bei Abmeldung, Rechteverlust, Ausschalten, Sperre am Gerät sowie Entfernen oder Deaktivieren des Systems (Prüfung alle 30 Sekunden).
+  - Audit-Einträge `terminal_started`, `terminal_ended`, `terminal_failed` und Verlauf `terminal.session`; nie Eingaben oder Ausgaben.
+- **Verbot am Gerät:** Option `denyTerminal` (Installationsoption `-deny-terminal`, Kästchen „Web-Terminal am Gerät verbieten“ im Installationsblock ab Agent 0.61.0, Befehl `itsh-cockpit-agent terminal deny|allow`). `denyJobs "strict"` sperrt das Webterminal ebenfalls. Direkte SSH-Verbindungen sind nicht betroffen.
+- **Host-Schlüssel im Inventar:** Der Agent meldet die öffentlichen Host-Schlüssel seines SSH-Dienstes.
+- **Hinweis „Agent noch nicht bereit“** nach dem Einschalten, bis der Agent das nächste Mal nachfragt (höchstens etwa 5 Minuten); statt 60 Sekunden Warten.
+- Neue Abhängigkeit `github.com/coder/websocket` v1.8.15; xterm.js 6.0.0 und addon-fit 0.11.0 (MIT) liegen lokal im Server.
+- Migration 0064.
+
+### Sicherheit
+- Webterminal-Schalter, Start und Verbot am Gerät: Rechteprüfung mit frischem 2FA-Code, Origin-Prüfung am Browser-WebSocket, Schlüssel und Web-Sitzung werden während der Sitzung weiter geprüft.
+- Nur die Terminal-Seite erlaubt zusätzlich `style-src 'unsafe-inline'` (xterm legt Stile zur Laufzeit an); Skripte bleiben auf `'self'` beschränkt.
+
 ## [0.59.2] – 2026-12-03
 ### Behoben
 - **Zertifikatsfehler-Phase des Agents (aus 0.59.0):**
