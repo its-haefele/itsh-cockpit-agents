@@ -4,6 +4,19 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.62.0] – 2026-12-04
+### Neu
+- **Webterminal: Ablehnungsgrund sofort im Cockpit.** Lehnt der Agent eine Sitzung ab, meldet er den Grund (neuer Endpunkt `POST /api/v1/agents/terminal/{session}/fail`). Der Browser zeigt sofort z. B. „SSH-Dienst auf 127.0.0.1 nicht erreichbar“, „SSH-Port geändert“, „am Gerät gesperrt“, „schon zwei Webterminals“ oder „Uhr des Systems falsch“ statt nach 60 Sekunden „Agent nicht erreichbar“. Braucht Agent 0.62.0.
+
+### Behoben
+- „Bereit“ endet beim Ausschalten bzw. bei Sperre am Gerät sofort, nicht erst nach 65 Sekunden.
+- Eingaben im Terminal zählen als Aktivität auch dann, wenn eine Prüfung (Datenbank) einmal fehlschlug.
+- Agent: nach Verbindungsfehlern höchstens 30 Sekunden Pause (bisher bis 5 Minuten) – nach einem Server-Neustart ist das Webterminal schneller wieder bereit.
+- Host-Schlüssel-Pfade mit Leerzeichen werden richtig gelesen.
+- Abzeichen „Webterminal: nicht verfügbar“ statt „aus“, wenn der Agent älter als 0.61.0 ist; nie sichtbarer Hinweis im Installationsblock entfernt.
+- Eingaben laufen über eine Warteschlange: ein volles SSH-Fenster hält das Lesen vom Browser (Fenstergröße, Schließen) nicht mehr an.
+- Ältere Safari-Versionen (vor 15.4): Die Terminal-Seite erlaubt die WebSocket-Verbindung zum Cockpit ausdrücklich.
+
 ## [0.61.0] – 2026-12-04
 ### Neu
 - **Webterminal:** Ein Terminal im Browser auf Systemen mit SSH-Dienst (Linux, Windows mit OpenSSH).
