@@ -4,6 +4,10 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.65.4] – 2026-12-05
+### Behoben
+- **Agent (Windows): Zustand speichern bei gleichzeitigem Lesen.** Der Agent ersetzt `state.json` und den Spool per Umbenennen; war die Datei gerade von einem anderen Prozess geöffnet (z. B. `ITSH_Cockpit-agent status`, Virenscanner, Backup), schlug das mit „Access is denied“ fehl und der Zustand (z. B. gemeldete TLS-Phase, Update-Status) war erst beim nächsten Speichern aktuell. Das Umbenennen wird unter Windows jetzt bis zu 9× mit wachsender Pause wiederholt (höchstens 0,45 s). Linux unverändert. Neuer Agent (Windows).
+
 ## [0.62.0] – 2026-12-04
 ### Neu
 - **Webterminal: Ablehnungsgrund sofort im Cockpit.** Lehnt der Agent eine Sitzung ab, meldet er den Grund (neuer Endpunkt `POST /api/v1/agents/terminal/{session}/fail`). Der Browser zeigt sofort z. B. „SSH-Dienst auf 127.0.0.1 nicht erreichbar“, „SSH-Port geändert“, „am Gerät gesperrt“, „schon zwei Webterminals“ oder „Uhr des Systems falsch“ statt nach 60 Sekunden „Agent nicht erreichbar“. Braucht Agent 0.62.0.
