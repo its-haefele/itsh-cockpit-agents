@@ -4,6 +4,10 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.68.6] – 2026-12-08
+### Behoben
+- **RustDesk 1.5.4 lässt sich unter Windows wieder installieren.** RustDesk signiert ab 1.5.4 mit einem neuen Zertifikat (DigiCert statt Sectigo), in dem die Organisation `Purslane` statt `PURSLANE` heißt; die Herausgeberprüfung lehnte den Installer deshalb ab („signature check failed: unexpected publisher“). Beide Schreibweisen werden jetzt akzeptiert, der Vergleich bleibt exakt. Agent und Setup-Programm (Windows).
+
 ## [0.65.4] – 2026-12-05
 ### Behoben
 - **Agent (Windows): Zustand speichern bei gleichzeitigem Lesen.** Der Agent ersetzt `state.json` und den Spool per Umbenennen; war die Datei gerade von einem anderen Prozess geöffnet (z. B. `ITSH_Cockpit-agent status`, Virenscanner, Backup), schlug das mit „Access is denied“ fehl und der Zustand (z. B. gemeldete TLS-Phase, Update-Status) war erst beim nächsten Speichern aktuell. Das Umbenennen wird unter Windows jetzt bis zu 9× mit wachsender Pause wiederholt (höchstens 0,45 s). Linux unverändert. Neuer Agent (Windows).
