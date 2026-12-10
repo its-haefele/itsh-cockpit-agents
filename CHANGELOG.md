@@ -4,6 +4,14 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.79.0] – 2026-12-10
+### Neu
+- **Virenschutz auf Windows Server:** Der Agent erkennt neben Microsoft Defender jetzt auch Sophos, Trend Micro (Apex One/Worry-Free, Deep Security/Vision One), Bitdefender GravityZone, ESET, CrowdStrike Falcon, SentinelOne, G DATA, WithSecure, Malwarebytes/ThreatDown, Avast/AVG Business, Webroot, WatchGuard (Panda) und Acronis Cyber Protect an ihren Windows-Diensten (Server haben kein Sicherheitscenter). Aktiv = Schutzdienst läuft.
+- Signaturalter, wo lokal lesbar: ESET (RMM-Schnittstelle, per Policy aktiviert), Bitdefender (`eps.rmm.exe`), Sophos (AutoUpdate in der Registry), Trend Micro Apex One/Worry-Free (Pattern-Datum); sonst „Konsole des Herstellers“.
+- Kritisch auf Windows Server nur, wenn ein erkanntes, aktives Produkt veraltete Signaturen hat (lesbar und älter als 2 Tage); ein gestoppter Schutzdienst oder ein Server ohne Virenschutz wird nur angezeigt. Agent 0.79.0 nötig.
+### Behoben
+- Systemseite: das Signaturalter (Defender, ClamAV) zeigte statt der Tage eine interne Zahl.
+
 ## [0.68.6] – 2026-12-08
 ### Behoben
 - **RustDesk 1.5.4 lässt sich unter Windows wieder installieren.** RustDesk signiert ab 1.5.4 mit einem neuen Zertifikat (DigiCert statt Sectigo), in dem die Organisation `Purslane` statt `PURSLANE` heißt; die Herausgeberprüfung lehnte den Installer deshalb ab („signature check failed: unexpected publisher“). Beide Schreibweisen werden jetzt akzeptiert, der Vergleich bleibt exakt. Agent und Setup-Programm (Windows).
