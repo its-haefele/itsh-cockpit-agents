@@ -4,6 +4,10 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.86.0] – 2026-12-11
+### Neu
+- **Nachricht an angemeldete Benutzer:** auf der Systemseite („Nachricht senden“ neben „Neu starten“) an ein System, auf der Kundenseite an mehrere – dort sind am Anfang alle Systeme angehakt. Alle Sitzungen bekommen sie, auch auf Terminalservern: unter Windows als Fenster, unter Linux in allen Terminals und auf dem Desktop als Benachrichtigung. Verschwindet nach 15 Minuten bis 8 Stunden; wer bis dahin nicht an ist, bekommt sie nicht mehr. Recht „Jobs“ + 2FA, Verlauf und „Zuletzt gesendet“ mit Ergebnis (nur Anzahl der Sitzungen, keine Benutzernamen). Braucht Agent 0.86.0. Migration 0074.
+
 ## [0.79.0] – 2026-12-10
 ### Neu
 - **Virenschutz auf Windows Server:** Der Agent erkennt neben Microsoft Defender jetzt auch Sophos, Trend Micro (Apex One/Worry-Free, Deep Security/Vision One), Bitdefender GravityZone, ESET, CrowdStrike Falcon, SentinelOne, G DATA, WithSecure, Malwarebytes/ThreatDown, Avast/AVG Business, Webroot, WatchGuard (Panda) und Acronis Cyber Protect an ihren Windows-Diensten (Server haben kein Sicherheitscenter). Aktiv = Schutzdienst läuft.
