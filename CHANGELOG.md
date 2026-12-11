@@ -4,6 +4,10 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.87.1] – 2026-12-11
+### Behoben
+- **Neustart-Warnung kam auf Debian 13 nicht im Terminal an:** Der Agent kündigt einen Neustart (und dessen Abbruch) unter Linux jetzt zusätzlich selbst an – in allen Terminals und auf dem Desktop, wie die Nachricht aus 0.86.1. Auf älteren Systemen kann die Ankündigung von `shutdown` zusätzlich erscheinen. Braucht Agent 0.87.1.
+
 ## [0.86.1] – 2026-12-11
 ### Behoben
 - **Nachricht kam auf Debian 13 nicht im Terminal an:** Neuere systemd-Versionen nennen bei SSH-Anmeldungen kein Terminal mehr; der Agent hat die Sitzung deshalb übersprungen („niemand angemeldet“), und auch `wall` erreicht sie nicht. Der Agent findet die Terminals jetzt selbst über die laufenden Programme und schreibt direkt hinein (Umlaute unverändert), ohne `wall`. Ein Terminal in einem anderen (z. B. `sudo`) bekommt die Nachricht nur einmal. Braucht Agent 0.86.1.
