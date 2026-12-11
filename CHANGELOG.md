@@ -4,6 +4,10 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.86.1] – 2026-12-11
+### Behoben
+- **Nachricht kam auf Debian 13 nicht im Terminal an:** Neuere systemd-Versionen nennen bei SSH-Anmeldungen kein Terminal mehr; der Agent hat die Sitzung deshalb übersprungen („niemand angemeldet“), und auch `wall` erreicht sie nicht. Der Agent findet die Terminals jetzt selbst über die laufenden Programme und schreibt direkt hinein (Umlaute unverändert), ohne `wall`. Ein Terminal in einem anderen (z. B. `sudo`) bekommt die Nachricht nur einmal. Braucht Agent 0.86.1.
+
 ## [0.86.0] – 2026-12-11
 ### Neu
 - **Nachricht an angemeldete Benutzer:** auf der Systemseite („Nachricht senden“ neben „Neu starten“) an ein System, auf der Kundenseite an mehrere – dort sind am Anfang alle Systeme angehakt. Alle Sitzungen bekommen sie, auch auf Terminalservern: unter Windows als Fenster, unter Linux in allen Terminals und auf dem Desktop als Benachrichtigung. Verschwindet nach 15 Minuten bis 8 Stunden; wer bis dahin nicht an ist, bekommt sie nicht mehr. Recht „Jobs“ + 2FA, Verlauf und „Zuletzt gesendet“ mit Ergebnis (nur Anzahl der Sitzungen, keine Benutzernamen). Braucht Agent 0.86.0. Migration 0074.
