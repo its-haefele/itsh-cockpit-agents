@@ -4,6 +4,10 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.100.1] – 2026-12-15
+### Geändert
+- **Verbindung zuerst über IPv4:** Der Agent (Windows und Linux) und das RustDesk-Setup verbinden sich mit dem Cockpit zuerst über IPv4. IPv6 wird nur verwendet, wenn IPv4 nicht funktioniert. Braucht Agent 0.100.1.
+
 ## [0.87.1] – 2026-12-11
 ### Behoben
 - **Neustart-Warnung kam auf Debian 13 nicht im Terminal an:** Der Agent kündigt einen Neustart (und dessen Abbruch) unter Linux jetzt zusätzlich selbst an – in allen Terminals und auf dem Desktop, wie die Nachricht aus 0.86.1. Auf älteren Systemen kann die Ankündigung von `shutdown` zusätzlich erscheinen. Braucht Agent 0.87.1.
