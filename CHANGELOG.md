@@ -4,6 +4,12 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.125.0] – 2026-12-21
+### Behoben
+- **Software-Download bei Herstellern mit Hotlink-Schutz:** Manche Download-Server (z. B. irfanview.info) liefern ohne Herkunftsangabe eine Webseite statt der Datei; der Agent meldete dann „file incomplete“. Der Agent nennt jetzt bei jedem Download die Startseite des jeweiligen Servers als Herkunft (`Referer`, nur Adresse des Servers, nie Pfad oder Query), auch nach Weiterleitungen. Kommt trotzdem eine Webseite, sagt die Meldung das ausdrücklich.
+### Geändert
+- Neues Agent-Paket 0.125.0. Bereits unterschriebene Pakete bleiben gültig; ITSH Freischaltung ist unverändert.
+
 ## [0.124.0] – 2026-12-21
 ### Neu
 - **Dateien hineinziehen:** Felder für eine einzelne Datei (z. B. die unterschriebene Datei beim Softwarepaket, Onboarding-Ticket, Schlüsselwechsel, Bilder) nehmen eine Datei jetzt auch per Ziehen und Ablegen an.
