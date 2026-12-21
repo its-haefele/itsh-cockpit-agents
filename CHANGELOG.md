@@ -4,6 +4,16 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.121.0] – 2026-12-20
+### Neu
+- **Software-Center mit eigenen Softwarepaketen (nur Windows, EXE und MSI):** Pakete per Download-Adresse anlegen, importieren und exportieren, unterschreiben, auf einem PC testen, freigeben und an alle Kunden, einzelne Kunden oder einzelne Systeme verteilen. Deinstallieren geht genauso. Jeder Auftrag zeigt das Ergebnis je System, Fehlgeschlagene lassen sich wiederholen und offene abbrechen. Dafür brauchen die Systeme den Agent 0.121.0 und den aktuellen Freischalt-Schlüssel.
+- **Unterschrift mit dem Firmenschlüssel:** „ITSH Freischaltung“ hat den Menüpunkt „4 Softwarepaket signieren“. Das Werkzeug berechnet die Prüfsumme selbst aus der Installationsdatei. Der Agent installiert nur, was gültig unterschrieben ist und genau dieser Datei entspricht. Die Unterschrift gilt 12 Monate.
+- **Rolle „Global-Softwareversorgung“:** bereitet Pakete vor, testet und verteilt sie. Unterschreiben, freigeben, zurückziehen und löschen darf nur der Globale Admin. Die Rolle sieht nur das Software-Center und das eigene Konto, im Chat nur interne Nachrichten. Kunden-Admins verteilen freigegebene Pakete an ihre eigenen Systeme.
+### Geändert
+- **Reihenfolge der Jobs:** Ein Softwareauftrag geht immer allein an den PC, nach allen älteren Jobs. Jüngere Jobs warten, bis er abgeholt ist.
+### Sicherheit
+- **Installationsprogramme laufen in einem geschützten Ordner:** Auch ihr TEMP-Ordner ist nur für SYSTEM und Administratoren beschreibbar, damit niemand auf dem PC etwas unterschieben kann.
+
 ## [0.100.1] – 2026-12-15
 ### Geändert
 - **Verbindung zuerst über IPv4:** Der Agent (Windows und Linux) und das RustDesk-Setup verbinden sich mit dem Cockpit zuerst über IPv4. IPv6 wird nur verwendet, wenn IPv4 nicht funktioniert. Braucht Agent 0.100.1.
