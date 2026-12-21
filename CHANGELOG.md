@@ -4,6 +4,14 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.124.0] – 2026-12-21
+### Neu
+- **Dateien hineinziehen:** Felder für eine einzelne Datei (z. B. die unterschriebene Datei beim Softwarepaket, Onboarding-Ticket, Schlüsselwechsel, Bilder) nehmen eine Datei jetzt auch per Ziehen und Ablegen an.
+- **ITSH Freischaltung – Speicherort:** „Datei wählen …“ öffnet unter Windows den Dialog des Explorers. Die unterschriebene Datei landet dadurch standardmäßig im Ordner der Anfrage (sonst der Installationsdatei, sonst Downloads); „Speichern in“ zeigt den Ordner, „Ändern …“ wählt einen anderen. Auch beim Erzeugen der Schlüssel lässt sich der Ordner so wählen.
+- **ITSH Freischaltung – Hell/Dunkel:** Umschalter oben rechts (Automatisch, Hell, Dunkel); die Wahl bleibt gespeichert.
+### Geändert
+- Das neue Werkzeug kommt mit dem Agent-Paket 0.124.0.
+
 ## [0.123.0] – 2026-12-21
 ### Neu
 - **„ITSH Freischaltung“ mit eigenem Fenster:** Ein Doppelklick unter Windows öffnet jetzt eine Oberfläche zum Klicken mit den Reitern Softwarepakete, Tickets, Schlüsselwechsel, Schlüssel erzeugen und Hilfe. Anfrage und Schlüsseldatei werden vorgeschlagen, alle Angaben stehen vor dem Unterschreiben als Tabelle da. Das Fenster öffnet sich in Edge oder Chrome ohne Adressleiste und Menü, privat und mit eigenem, leerem Profil. Es läuft nur auf dem eigenen PC und ist nur über einen einmaligen Startlink erreichbar.
