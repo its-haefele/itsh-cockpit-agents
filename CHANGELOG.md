@@ -4,6 +4,14 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.123.0] – 2026-12-21
+### Neu
+- **„ITSH Freischaltung“ mit eigenem Fenster:** Ein Doppelklick unter Windows öffnet jetzt eine Oberfläche zum Klicken mit den Reitern Softwarepakete, Tickets, Schlüsselwechsel, Schlüssel erzeugen und Hilfe. Anfrage und Schlüsseldatei werden vorgeschlagen, alle Angaben stehen vor dem Unterschreiben als Tabelle da. Das Fenster öffnet sich in Edge oder Chrome ohne Adressleiste und Menü, privat und mit eigenem, leerem Profil. Es läuft nur auf dem eigenen PC und ist nur über einen einmaligen Startlink erreichbar.
+- **Konsole bleibt:** Das bisherige Menü gibt es mit `ITSH-Freischaltung menu`, alle Befehle mit Parametern sind unverändert. Unter Linux startet das Werkzeug weiter mit dem Menü.
+### Geändert
+- **Anleitung „Freischaltung signieren“** im Cockpit beschreibt das neue Fenster.
+- Das neue Werkzeug kommt mit dem nächsten Agent-Paket.
+
 ## [0.121.0] – 2026-12-20
 ### Neu
 - **Software-Center mit eigenen Softwarepaketen (nur Windows, EXE und MSI):** Pakete per Download-Adresse anlegen, importieren und exportieren, unterschreiben, auf einem PC testen, freigeben und an alle Kunden, einzelne Kunden oder einzelne Systeme verteilen. Deinstallieren geht genauso. Jeder Auftrag zeigt das Ergebnis je System, Fehlgeschlagene lassen sich wiederholen und offene abbrechen. Dafür brauchen die Systeme den Agent 0.121.0 und den aktuellen Freischalt-Schlüssel.
