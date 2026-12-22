@@ -4,6 +4,23 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.127.0] – 2026-12-22
+### Neu
+- **Software-Center: Script-Pakete für Windows und Linux (Stufe 2):** Neben Download-Paketen (EXE/MSI) gibt es die Art „Script“. Windows: `.ps1` mit Windows PowerShell 5.1 oder PowerShell 7. Linux: `.sh` mit bash oder `.ps1` mit PowerShell 7. Script und optionales Deinstallations-Script (je höchstens 256 KB, UTF-8, `.sh` mit Zeilenenden LF) werden im Cockpit hochgeladen, mit dem Freischalt-Werkzeug signiert, getestet, freigegeben und verteilt wie bisher. Feste Parameter, erlaubte Rückgabewerte und Höchstdauer stehen im Paket und sind mit signiert. Deinstallieren gibt es nur mit Deinstallations-Script. Import und Export nehmen die Scripte mit.
+- **Software-Center für Linux:** Linux-Systeme bekommen Script-Pakete ab Agent 0.127.0. Ein Paket passt nur zu Systemen seines Betriebssystems (Schild „kein Windows“ bzw. neu „kein Linux“). „Schon installiert“ und die Spalte „Installiert“ vergleichen unter Linux mit der Paketliste (dpkg/rpm) des Inventars; der Eintrag ist dort genau ein Paketname, z. B. `openssh-server`.
+- **Agent führt Scripte aus:** Der Agent holt das Script beim Cockpit, prüft Größe und SHA-256 gegen die Signatur, legt es in einen Arbeitsordner nur für SYSTEM/Administratoren bzw. root, prüft es unmittelbar vor dem Start noch einmal und startet es ohne Fenster bzw. ohne Terminal. Die Ausgabe kommt mit Anfang und Ende in den Job. Höchstdauer und Abbrechen beenden den ganzen Prozessbaum bzw. die Prozessgruppe.
+- **Paketseite vor dem Signieren:** zeigt Name, SHA-256 und genaue Größe des gespeicherten Scripts und Deinstallations-Scripts zum Vergleich mit dem Freischalt-Werkzeug.
+- **Fernwartungs-Kachel: Zeile „SSH“ immer da:** Meldet das Inventar keinen SSH-Dienst, steht dort das Schild „nicht installiert“.
+### Geändert
+- **ITSH Freischaltung – Deinstallations-Script ist Pflicht:** Enthält die Anfrage ein Deinstallations-Script, berechnet das Werkzeug Größe und SHA-256 selbst aus der lokalen Datei (Befehl `-remove-file`, im Menü und im Fenster als Pflichtfeld) und signiert ohne sie oder bei Abweichung nicht. So kann ein übernommenes Cockpit kein fremdes Deinstallations-Script mitsignieren lassen.
+- **Härtung der EXE-Deinstallation:** Der Agent startet ein eingetragenes Deinstallationsprogramm nicht, wenn Benutzer, Authentifizierte Benutzer, Jeder oder INTERAKTIV das Programm oder seinen Ordner ändern dürfen, wenn es nicht auf einem lokalen festen Laufwerk liegt oder wenn es ein Programm aus dem Windows-Ordner ist (z. B. `rundll32`, `cmd`, `sdbinst`). Solche Programme dann von Hand deinstallieren. MSI ist nicht betroffen.
+- **Herausgeberprüfung** (Windows-Signatur der Installationsdatei) endet nach höchstens 2 Minuten mit Meldung, statt bis zur Höchstdauer des Pakets zu warten.
+- **Software-Center mit gewähltem System** (von der Systemseite aus): Es zeigt nur noch Pakete für das Betriebssystem dieses Systems.
+- Neues Agent-Paket 0.127.0 und neues Werkzeug „ITSH Freischaltung“. Script-Pakete sind erst für Agents ab 0.127.0 wählbar; vorhandene signierte Pakete bleiben gültig.
+### Behoben
+- **Download-Pakete auf Systemen ohne Windows** melden jetzt klar, dass das Paket für Windows ist, statt mit einer allgemeinen Meldung zu scheitern.
+- **Abbruch beim Holen eines Scripts:** Wird ein Script-Auftrag beim Holen des Scripts abgebrochen oder läuft die Höchstdauer ab, meldet der Agent das so statt „keine Verbindung zum Cockpit“.
+
 ## [0.125.0] – 2026-12-21
 ### Behoben
 - **Software-Download bei Herstellern mit Hotlink-Schutz:** Manche Download-Server (z. B. irfanview.info) liefern ohne Herkunftsangabe eine Webseite statt der Datei; der Agent meldete dann „file incomplete“. Der Agent nennt jetzt bei jedem Download die Startseite des jeweiligen Servers als Herkunft (`Referer`, nur Adresse des Servers, nie Pfad oder Query), auch nach Weiterleitungen. Kommt trotzdem eine Webseite, sagt die Meldung das ausdrücklich.
