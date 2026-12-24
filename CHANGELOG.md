@@ -4,6 +4,21 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.132.0] – 2026-12-24
+### Geändert
+- **Paketablage: Adresse jederzeit änderbar.** Art, Server, Port, Freigabe und Ordner lassen sich auch ändern, wenn schon Pakete in der Ablage liegen. Die Ablage schaltet sich dann aus, bis die Verbindung getestet und sie wieder eingeschaltet ist. Danach liest das Cockpit alle Dateien neu ein. Sind sie gleich, bleiben Unterschrift und Freigabe gültig, sonst ist nur das betroffene Paket gesperrt. Eine IP-Adresse geht genauso gut wie ein DNS-Name.
+- **Paketname wie der Ordner:** „Paket anlegen“ übernimmt den ganzen Ordnernamen, z. B. `SWC_WIN_IrfanView`. Bestehende Pakete behalten ihren Namen.
+- **Formular „Paket bearbeiten“ neu angeordnet:** Leitfaden unter der Überschrift, „Installations-Script“ und „Deinstallations-Script“ nebeneinander, Parameter über die ganze Breite. Der Haken „Deinstallations-Script wird nicht benötigt“ steht bei Script-Paketen immer da.
+- **Script-Pakete: Parameter und Wert in einer Zeile**, z. B. `-FileUrl https://…`, ohne Anführungszeichen. Zwei Zeilen gehen weiter. Steht in einem älteren Script-Paket schon `-Name Wert` in einer Zeile, kommt es nach dem nächsten Bearbeiten oder Kopieren als Name und Wert getrennt im Script an; unterschriebene Pakete ändern sich nicht. Bei EXE/MSI bleibt jede Zeile ein Parameter.
+- **Leitfaden für Scripte:** Die Vorlagen schicken beim Download die Startseite des Servers als Herkunft (`Referer`) mit. Manche Hersteller, z. B. irfanview.info, liefern sonst nur eine HTML-Seite. Im Software-Center steht der Button jetzt unter der Überschrift.
+- **RustDesk-Einstellungen:** neuer Name für Kachel und Seite, volle Breite. Die Version gilt nur noch für die Installer-EXE.
+- **RustDesk-Passwort anzeigen:** Button „Passwort kopieren“, keine grüne Linie mehr, und die Seite springt nach „Passwort anzeigen“ wieder zu RustDesk.
+### Entfernt
+- **Button „RustDesk installieren/aktualisieren“** auf System- und Kundenseite, Windows und Linux: RustDesk kommt jetzt aus dem Software-Center. „Einrichten“ (Windows) und „Neues RustDesk-Passwort“ bleiben.
+- Schalter „Linux ohne Desktop zulassen“; der gespeicherte Wert gilt weiter.
+### Behoben
+- **Agent, Deinstallieren (Windows):** Ob es geklappt hat, entscheidet jetzt die Programmliste, nicht der Rückgabewert. RustDesk beendet beim Entfernen auch sein eigenes Deinstallationsprogramm und galt deshalb als fehlgeschlagen. Gilt erst mit der neuen Agent-Version.
+
 ## [0.127.0] – 2026-12-22
 ### Neu
 - **Software-Center: Script-Pakete für Windows und Linux (Stufe 2):** Neben Download-Paketen (EXE/MSI) gibt es die Art „Script“. Windows: `.ps1` mit Windows PowerShell 5.1 oder PowerShell 7. Linux: `.sh` mit bash oder `.ps1` mit PowerShell 7. Script und optionales Deinstallations-Script (je höchstens 256 KB, UTF-8, `.sh` mit Zeilenenden LF) werden im Cockpit hochgeladen, mit dem Freischalt-Werkzeug signiert, getestet, freigegeben und verteilt wie bisher. Feste Parameter, erlaubte Rückgabewerte und Höchstdauer stehen im Paket und sind mit signiert. Deinstallieren gibt es nur mit Deinstallations-Script. Import und Export nehmen die Scripte mit.
