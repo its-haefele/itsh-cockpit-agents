@@ -4,6 +4,14 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.133.0] – 2026-12-25
+### Neu
+- **Paketseite, Hinweis auf gesperrte veraltete Systeme:** Lassen sich veraltete Systeme gerade nicht aktualisieren, steht unter „Versionen im Einsatz“, wie viele es sind und warum (z. B. „1 × Jobs: aus“), mit Link auf die Liste. Bisher war nicht zu sehen, warum „Aktualisieren (5)“ weniger zählt als die Tabelle.
+### Geändert
+- **Paketablage, Grenzen für Downloads:** „Gleichzeitige Downloads“ und „Bremse in Mbit/s“ stehen in einem eigenen Kasten mit einem gemeinsamen Button „Speichern“. Bisher sah er aus, als gälte er nur für die Bremse.
+### Behoben
+- **Softwarepakete, falsches „erfolgreich“:** Ist RustDesk als MSI installiert, bricht die EXE ab, meldet aber Erfolg. Der Auftrag endet jetzt mit Fehler und dem Hinweis, zuerst die MSI zu deinstallieren. Auch sonst gilt ein Update per EXE oder MSI als fehlgeschlagen, wenn unter dem angegebenen Namen in der Programmliste nach 2 Minuten unverändert die ältere Version steht. Braucht Agent 0.133.0.
+
 ## [0.132.0] – 2026-12-24
 ### Geändert
 - **Paketablage: Adresse jederzeit änderbar.** Art, Server, Port, Freigabe und Ordner lassen sich auch ändern, wenn schon Pakete in der Ablage liegen. Die Ablage schaltet sich dann aus, bis die Verbindung getestet und sie wieder eingeschaltet ist. Danach liest das Cockpit alle Dateien neu ein. Sind sie gleich, bleiben Unterschrift und Freigabe gültig, sonst ist nur das betroffene Paket gesperrt. Eine IP-Adresse geht genauso gut wie ein DNS-Name.
