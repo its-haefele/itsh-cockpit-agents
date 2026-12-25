@@ -4,6 +4,30 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.134.1] – 2026-12-25
+Ergebnis der Durchsicht des gesamten Codes. Die Punkte unter „Agent“ brauchen Agent 0.134.1.
+### Neu
+- **Abrechnung, ältere Monate:** Offene Tasks aus Monaten vor dem angezeigten stehen auf der Abrechnungsseite in einer eigenen Kachel, dazu gibt es einen Hinweis in der Glocke. Bisher fielen vergessene Monate nirgends auf.
+- **Ticket neu zuordnen:** Hinweis, dass die Beschreibung für den neuen Kunden sichtbar wird. Anhänge aus E-Mails des bisherigen Kunden werden dabei „intern“.
+### Geändert
+- **Preise:** Die fünf Preise der Abrechnung (`stunde`, `stunde_ausserhalb`, `kontingent`, `kontingent_ausserhalb`, `km`) lassen sich nicht mehr entfernen. 0,00 bleibt möglich.
+- **Jobs:** Windows-Updates und „Alles aktualisieren“ gehen einzeln an den Agent, andere lange Jobs höchstens zu zweit. Bisher konnten wartende Jobs nach 3 Stunden als fehlgeschlagen gelten, bevor sie begonnen hatten. Ein Neustart, der direkt danach angelegt wird, wartet auf das Ende und verfällt wie bisher nach 1 Stunde.
+### Behoben
+- **Abrechnung:** Fehlt ein Preis oder lässt er sich nicht lesen, wird nicht abgerechnet. Bisher zählte er als 0,00. Auch Verträge und ihre Dokumente entstehen nicht mehr mit fehlenden Preisen, Kontakten oder Geräten.
+- **Verträge, Fristen am Monatsende:** Beginn 31.05., 12 Monate, 3 Monate Kündigungsfrist ergibt den 28.02. statt des 03.03.
+- **Chat:** Geht beim Senden die Verbindung verloren und kam die Nachricht nicht an, steht der Text wieder im Feld, mit Hinweis. Bisher war er weg.
+- **Systemseite:** Benutzer einzelner Kunden sehen nur Jobs aus der Zeit, seit der das System zu ihrem Kunden gehört.
+- **Agent-Updates:** Einstellungen je Kunde ziehen bei einer neuen Kundennummer mit und verschwinden mit dem Kunden. Ein Lesefehler setzt sie nicht mehr auf die Vorgaben zurück. Eine verspätete Fehlermeldung zu einer alten Version löscht kein neues Ziel. Für langsame Leitungen gibt es mehr Zeit zum Herunterladen, auch beim Agent- und RustDesk-Setup.
+- **Installation unter Linux:** Der Hinweis nennt den richtigen Dienstnamen.
+### Agent
+- **Hängende Abfragen:** Hält ein Unterprozess die Ausgabe offen, wartet der Agent nicht mehr endlos.
+- **Chocolatey:** Installationen nutzen einen geschützten temporären Ordner statt `C:\Windows\Temp`, in den jeder Benutzer schreiben darf.
+- **Update nach einem Rückfall:** „Update starten“ installiert eine zurückgenommene Version auf Wunsch noch einmal.
+- **„Alles aktualisieren“** darf 150 statt 30 Minuten dauern.
+- **SSH-Port:** Der Agent fragt ihn bei `sshd` ab und erkennt so auch Einträge in `sshd_config.d`.
+- **Stromausfall:** Neues Programm und Konfiguration sind sicher auf der Platte, bevor sie die alten Dateien ersetzen. Lassen sich die Zugangsdaten nach der Anmeldung nicht speichern, versucht es der Agent erneut.
+- **Jobs:** Nach erledigten Jobs fragt der Agent sofort nach weiteren. Den neuen Stand meldet er einmal, wenn keine mehr da sind.
+
 ## [0.133.0] – 2026-12-25
 ### Neu
 - **Paketseite, Hinweis auf gesperrte veraltete Systeme:** Lassen sich veraltete Systeme gerade nicht aktualisieren, steht unter „Versionen im Einsatz“, wie viele es sind und warum (z. B. „1 × Jobs: aus“), mit Link auf die Liste. Bisher war nicht zu sehen, warum „Aktualisieren (5)“ weniger zählt als die Tabelle.
