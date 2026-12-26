@@ -4,6 +4,20 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.142.0] – 2026-12-26
+Betrifft nur das Cockpit. Das Agent-Paket 0.142.0 bringt am Agent nichts Neues, es enthält alles aus 0.138.0, 0.140.0 und 0.141.0.
+### Neu
+- **Support beendet:** Das Cockpit kennzeichnet Betriebssysteme und Programme, für die es keinen Support mehr gibt. Die Daten kommen von endoflife.date und werden bei der täglichen Prüfung geladen.
+  - **Seite „Bekannte Lücken“:** neuer Ring „Support beendet“ mit Liste: was, seit wann, Nachfolger, welches System. Auf Wunsch auch, was in den nächsten 180 Tagen endet.
+  - **Systemübersicht und Systemseite:** Schild mit Datum am Betriebssystem, dazu die Karte „Support der Programme“.
+  - Es zählt der normale und der erweiterte Support. Bezahlter Zusatzsupport (z. B. ESU) zählt nicht, so ein System lässt sich mit Grund ausblenden.
+- **Datenschutzerklärung, E-Mails an das Ticketsystem:** Ist der Mail-Eingang eingerichtet, beschreibt ein eigener Abschnitt, was gespeichert und wann es gelöscht wird. Die Fristen kommen aus „Aufbewahrung & Dateigrößen“, die Frist im Postfach steht nur da, wenn das Löschen dort an ist.
+  - **Eigene Firma:** neues Feld „Mail-Anbieter mit Anschrift“. Ist es gefüllt, nennt der Abschnitt „Empfänger“ den Anbieter.
+  - Die Seite „Datenschutz ITSH Cockpit“ nennt E-Mails und Tickets bei den Datenkategorien und Fristen.
+### Behoben
+- **Fehlalarme bei Adobe:** Alte Einträge der NVD schreiben die Version mit vollem Jahr (2017.009). Dadurch galten aktuelle Versionen als betroffen.
+- **Hinweis zu den Grenzen:** Er behauptete, Docker-Container würden nicht geprüft. Das macht das Cockpit seit 0.140.0.
+
 ## [0.141.0] – 2026-12-26
 Braucht zwei Einträge in der `.env` des Servers (siehe „Geändert“) und das Agent-Paket 0.141.0, das auch alles aus 0.138.0 und 0.140.0 enthält.
 ### Geändert
