@@ -4,6 +4,34 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.137.0] – 2026-12-26
+Punkte mit „Braucht Agent 0.137.0“ wirken erst mit dem neuen Agent-Paket, der Rest betrifft nur das Cockpit.
+### Neu
+- **Bekannte Lücken (CVE):** Das Cockpit vergleicht die installierte Software aller Systeme mit öffentlichen Listen bekannter Sicherheitslücken (Debian, Ubuntu, NVD, CISA KEV). Es lädt nur die Listen herunter, deine Daten bleiben auf dem Server.
+  - **Seite „Bekannte Lücken“ im Software-Center:** je Programm und System die schwerste Lücke, weitere zum Aufklappen, dazu Einstufung, ob sie schon ausgenutzt wird und in welcher Version sie behoben ist. Filter über die Ringe, die Suche und die Schalter. Lücken ohne Update sind zunächst ausgeblendet, ihre Anzahl steht am Schalter.
+  - **Am System:** Kachel mit der Anzahl je Einstufung und eine eigene Seite, auch mit den Programmen, die nicht geprüft werden konnten, und dem Grund.
+  - **„Aktualisieren“** steht dort, wo das Cockpit das Programm auf diesem System schon heute aktualisieren kann.
+  - **Ausblenden** geht nur mit Grund und steht im Audit-Protokoll. Wird eine ausgeblendete Lücke später aktiv ausgenutzt, erscheint sie wieder.
+  - **Einstellung** unter Einstellungen → Überwachung: ein/aus, alle 1 bis 30 Tage, Uhrzeit, „Jetzt prüfen“. Ab Werk ist die Prüfung an und läuft täglich um 04:00 Uhr, höchstens einmal am Tag. Die Glocke meldet dem Globalen Admin, wenn lange keine Prüfung gelang.
+  - **Grenzen:** „Nicht geprüft“ heißt nicht sicher. Edge zeigt zu wenig, Office und der Inhalt von Docker-Containern werden nicht geprüft, für Ubuntu fehlen Lücken ohne Update, und Versionen ohne Support des Herstellers zeigen zu wenig. Linux-Pakete und Windows selbst brauchen Agent 0.137.0.
+- **Notzugang mit Notfallschlüssel:** `user add` und `user reset` auf dem Server gehen nur noch mit einem Notfallschlüssel, sobald es einen gibt. `user reset` gilt nur für den Benutzer des Schlüssels. Jede Benutzung ersetzt den Schlüssel, der Befehl zeigt den neuen einmal an; ein abgelehnter Befehl ändert nichts. Unter Einstellungen → Notzugang erzeugt ein Globaler Admin einen neuen Schlüssel samt Blatt für den Passwort-Tresor (kopieren, drucken). Die Glocke meldet jede Benutzung, bis sie zur Kenntnis genommen ist, und erinnert, solange kein Schlüssel eingerichtet ist. In bestehenden Cockpits laufen beide Befehle bis dahin ohne Schlüssel.
+- **Neuinstallation:** `deploy.sh --install` legt den ersten Globalen Admin selbst an und zeigt Startpasswort und ersten Notfallschlüssel einmal an. Der erste Benutzer muss Globaler Admin sein.
+### Geändert
+- **PowerShell 7 wird vor dem Start genauer geprüft:** Können andere als Administratoren (unter Linux root) den Installationsordner oder eine Datei darin ändern, startet der Agent das Script nicht und nennt die Stelle. Braucht Agent 0.137.0.
+- **Deinstallation von EXE-Programmen:** Der Agent startet das Deinstallationsprogramm nur noch, wenn ausschließlich Administratoren und Windows selbst es ändern können. Neu abgelehnt werden damit auch Rechte einzelner Benutzerkonten, von Dienstkonten, LOKAL und Remotedesktop-Anmeldungen. Braucht Agent 0.137.0.
+- **Paketjob unter Linux abbrechen:** Die Paketverwaltung bekommt bis zu 45 Sekunden, um den laufenden Schritt sauber zu beenden. Bisher wurde sie sofort beendet, und Pakete konnten halb eingerichtet zurückbleiben. Braucht Agent 0.137.0.
+- **Sehr lange Ausgaben:** Der Agent behält von der Ausgabe eines Jobs nur noch Anfang und Ende im Speicher. Die Anzeige im Cockpit bleibt gleich. Braucht Agent 0.137.0.
+- **Inventar** enthält unter Linux zusätzlich das Quellpaket, wenn es anders heißt oder eine andere Version hat, und unter Windows die Revision des Builds (Vorbereitung für die Prüfung auf bekannte Sicherheitslücken). Braucht Agent 0.137.0.
+- **Paketablage, neue Version:** „Paket anlegen“ übernimmt die Angaben der vorigen Version aus demselben Ordner: Parameter, Name in der Programmliste, Herausgeber, Rückgabewerte, Deinstallation, Höchstdauer und Notiz. Vorrang hat die freigegebene, sonst die neueste. Die Paketseite nennt sie zum Prüfen. Datei, Link und Prüfsumme kommen aus dem neuen Ordner; unterschreiben, testen und freigeben bleiben nötig.
+- **`user reset` auf dem Server** schaltet von Hand gesperrte Benutzer nicht mehr nebenbei ein. Das geht nur noch mit `-enable` und steht im Audit-Protokoll. Die Meldungen von `user add` und `user reset` sind jetzt deutsch, und `user add` lehnt unbekannte Kundennummern ab.
+### Behoben
+- **Chat-Dateien an den Sicherungszielen, nach einem Update:** Startet der Chat etwas später als der Sicherungsdienst, wartet der erste Abgleich bis zu 2 Minuten. Bisher stand er bis zu einer Stunde als „fehlgeschlagen“ da. Sicherungen warten nicht, und ein Chat, der wegbleibt, wird weiter gemeldet.
+- **Verlauf der Sicherungsziele:** Derselbe Fehler bei den Chat-Dateien steht nur noch einmal da, mit der Zeit des ersten und des letzten Auftretens. Sicherungen und Chat-Dateien behalten je 200 Einträge und verdrängen sich nicht mehr.
+- **Ticket speichern:** Geräte, die inzwischen einem anderen Kunden gehören, gingen dabei vom Ticket verloren. Sie bleiben jetzt; das Ticket nennt ihre Anzahl.
+- **Chat, ungelesene Nachrichten:** Nach einem Verbindungsabbruch zeigte das Gerät noch die alte Zahl, auch wenn der Chat auf einem anderen Gerät schon gelesen war.
+- **Abrechnungs-PDF doppelt:** Zwei gleichzeitige Klicks legen die Aufstellung nur einmal als Dokument ab.
+- **Verlauf der Wiederherstellungen:** Eine auf dem Server mit `restore-undo` zurückgenommene Wiederherstellung steht jetzt als „zurückgenommen“ statt „erfolgreich“. Das gilt für künftige Fälle, ältere Einträge bleiben.
+
 ## [0.134.1] – 2026-12-25
 Ergebnis der Durchsicht des gesamten Codes. Die Punkte unter „Agent“ brauchen Agent 0.134.1.
 ### Neu
