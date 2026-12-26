@@ -4,6 +4,14 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.141.0] – 2026-12-26
+Braucht zwei Einträge in der `.env` des Servers (siehe „Geändert“) und das Agent-Paket 0.141.0, das auch alles aus 0.138.0 und 0.140.0 enthält.
+### Geändert
+- **Keine feste Adresse mehr im Agent:** Eine Neuinstallation ohne `-server` bricht mit einem klaren Hinweis ab. Bisher nahm der Agent dann `cockpit.its-haefele.de`. Installierte Agents behalten ihre Adresse, die Befehle aus dem Cockpit enthalten sie schon immer. Die Beschreibung des Dienstes nennt keine Adresse mehr.
+- **Keine feste Adresse mehr am Server:** `COCKPIT_PUBLIC_HOST` und `COCKPIT_HOST_IP` müssen in der `.env` stehen. Fehlt einer der Werte, bricht das Update mit einer klaren Meldung ab.
+### Behoben
+- **Mail-Eingang, Hinweistext:** Er behauptete, im Postfach werde nie gelöscht. Seit 0.140.0 ist das einstellbar.
+
 ## [0.138.0] – 2026-12-26
 Punkte mit „Braucht Agent 0.138.0“ wirken erst mit dem neuen Agent-Paket, der Rest betrifft nur das Cockpit.
 ### Neu
