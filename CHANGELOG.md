@@ -4,6 +4,22 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.138.0] – 2026-12-26
+Punkte mit „Braucht Agent 0.138.0“ wirken erst mit dem neuen Agent-Paket, der Rest betrifft nur das Cockpit.
+### Neu
+- **Docker-Container anzeigen:** Der Linux-Agent meldet die Container eines Systems mit Name, Projekt, Image, Version, Baudatum des Images und Status. Er liest nur, startet und ändert nichts und meldet weder Umgebungsvariablen noch Befehle oder eingebundene Ordner. Braucht Agent 0.138.0.
+  - **Seite „Container“ im Software-Center** mit Ringen (Alle, Laufen, Probleme, Gestoppt, Altes Image), Suche und Blättern. „Altes Image“ heißt: vor mehr als 90 Tagen gebaut.
+  - **Am System** steht eine Kachel, sobald es Docker gibt. Lässt sich Docker nicht abfragen, steht das da.
+  - Sehen darf das, wer auch „Bekannte Lücken“ sieht; Kundenrollen nur ihre Kunden. Den Inhalt der Images prüft das Cockpit noch nicht auf Lücken.
+- **Aufbewahrung, Agent-Pakete:** Einstellbar ist, von wie vielen Agent-Versionen die Dateien bleiben (2 bis 20, Vorgabe 3).
+### Geändert
+- **Alte Agent-Pakete** belegten den größten Teil der Datenbank und steckten in jeder Sicherung. Das Cockpit löscht ihre Dateien jetzt, die Einträge mit den Änderungen bleiben. Pakete, auf die noch ein System aktualisiert werden soll, und das neueste freigegebene bleiben immer.
+- **Chat-Dateien am Sicherungsziel** lassen Platz für drei Sicherungen, mindestens 1 GB. Reicht der Platz nicht, warten sie, und das Ziel zeigt „Platz knapp“. Nennt ein Ziel seinen freien Platz nicht, bleibt es wie bisher.
+- **Ringe auf dem Handy** laufen beim Scrollen nicht mehr mit und verdecken nichts mehr.
+### Behoben
+- **Button „Jetzt prüfen“** bei „Bekannte Lücken“ in den Einstellungen sah aus wie ein Schild. Er ist jetzt gefüllt und steht neben „Speichern“.
+- **Paketaufträge unter Linux:** Wird der Agent-Dienst während eines Auftrags beendet, darf die Paketverwaltung ihren Schritt abschließen, statt mittendrin abzubrechen. Gilt auch für bestehende Installationen, außer die Dienstdatei wurde von Hand geändert. Braucht Agent 0.138.0.
+
 ## [0.137.0] – 2026-12-26
 Punkte mit „Braucht Agent 0.137.0“ wirken erst mit dem neuen Agent-Paket, der Rest betrifft nur das Cockpit.
 ### Neu
