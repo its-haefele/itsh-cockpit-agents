@@ -4,6 +4,45 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.146.0] – 2026-12-29
+Cockpit und **neues Agent-Paket**. Behebt 21 Funde des Sicherheitsscans vom 27.12.2026 (Paket 3 von 3) und drei Fehler aus den offenen Fehlern (F16 bis auf einen Rest, F18, F19). Für Freischaltungen ist das Werkzeug „ITSH Freischaltung“ ab 0.146.0 nötig.
+### Sicherheit
+- **Agent-Ordner (Windows):** Vor der Installation prüft der Agent seinen Datenordner. Liegt dort etwas von einem normalen Benutzer, bricht er ab und nennt den Pfad. Log- und Datenordner entstehen immer geschützt.
+- **Scripte des Agents (Windows):** Scripte für Windows-Updates und Inventar laufen aus einem geschützten Ordner und lassen sich nicht mehr austauschen.
+- **Agent entfernen:** Ein normaler Benutzer kann das Entfernen nicht mehr mit einem eigenen Ordner blockieren. Klappt die Vorbereitung nicht, bleibt der Agent, und die Systemseite zeigt den Grund.
+- **SSH-Schlüssel unter Windows:** Der Agent trägt Schlüssel nur noch ein oder aus, wenn Ordner und Datei dem System oder einem Administrator gehören und niemand sonst sie ändern kann. Sonst ändert er nichts.
+- **SSH-Schlüssel unter Linux:** Der Agent übernimmt eine `authorized_keys` von root nur noch, wenn das Konto sie selbst lesen darf, und hält einen vorhandenen Ordner `.ssh` nie für neu angelegt.
+- **Abgelehnter SSH-Schlüssel:** Die Systemseite zeigt beim Auftrag unter „Was ist zu tun?“ den Besitzer, die vorhandenen Schlüssel und den fertigen Befehl oder einen Rat. Schlüssel anderer Personen bleiben immer stehen. Darf das Konto die Datei nicht lesen, nennt der Agent nichts aus ihrem Inhalt.
+- **Deinstallieren aus dem Software-Center:** Der Agent prüft auch die Ordner über dem Deinstallationsprogramm und startet es nicht, wenn andere als Administratoren sie austauschen können. Die Meldung nennt den Ordner und wem er gehört oder wer ihn ändern kann.
+- **Softwarepakete:** Installationsprogramme und Scripte bleiben von der Prüfung bis zum Ende gesperrt und lassen sich auch über umgebogene Verknüpfungen nicht mehr austauschen.
+- **RustDesk-Installation (Agent und neues RustDesk-Setup, Windows):** eigener geschützter Temp-Ordner, der Installer bleibt von der Prüfung der Signatur bis zum Ende gesperrt. Das Setup übernimmt keinen Ordner unter `C:\ProgramData\IT-SERVICES-HAEFELE`, der einem normalen Benutzer gehört oder eine Verknüpfung ist, und sagt, was zu tun ist. Bereits verteilte Setups funktionieren weiter.
+- **RustDesk-Passwort gehört fest zu seinem Auftrag:** Das verschlüsselte Passwort gilt nur für Agent und Auftrag bzw. für die RustDesk-ID. An anderer Stelle eingereicht, lehnt das Cockpit es ab. Ältere Agents und schon verteilte Setups funktionieren weiter.
+- **Freischaltung mit Rechnernamen:** Anfrage und Ticket nennen je Gerät Rechnername und Kennnummer. Das Werkzeug zeigt sie mit dem Kundennamen vor dem Unterschreiben. Der Agent nimmt ein Ticket nur an, wenn sein eigener Rechnername darin steht. Sonst bleibt das Gerät gesperrt, und die Kachel „Onboarding“ nennt den Grund. Ältere Agents lassen sich mit den neuen Tickets weiter freischalten.
+- **Keine Weiterleitungen:** Der Agent folgt bei Anfragen an das Cockpit keiner Weiterleitung mehr. Ein übernommenes Cockpit kann ihn so nicht mehr an andere Adressen im Kundennetz schicken.
+- **Sperren von Hand:** Eine in der `config.json` gesetzte Sperre geht beim Registrieren und Freischalten nicht mehr verloren und gilt sofort. Eine ungültige `config.json` überschreibt der Agent dabei nicht.
+- **Inventar mit Grenzen:** Ein Benutzer kann mit übergroßen Einträgen in seiner Programmliste nicht mehr verhindern, dass der Rechner sein Inventar meldet. Zu große Berichte kommen gekürzt an, mit Hinweis beim System.
+- **Docker und ClamAV:** Präparierte Images oder Dateien halten Inventar und Agent nicht mehr auf. Das Cockpit entfernt Nullzeichen selbst, das hilft auch älteren Agents.
+- **AnyDesk-ID (Windows):** Sie erscheint nur noch, wenn AnyDesk für den Rechner installiert ist und die Datei SYSTEM oder Administratoren gehört. Nur gestartete (portable) AnyDesk-Programme werden nicht mehr gemeldet.
+- **System wechselt den Kunden:** Der frühere Kunde sieht auf der Lizenzseite und im Verlauf keinen neuen Namen mehr. Kundenrollen sehen in Jobs zu SSH-Schlüsseln des früheren Kunden weder Konto noch Anmeldenamen; bei anderen Schlüsseln des Cockpits steht „Schlüssel des Cockpits“ statt des Namens. Das gilt auch für Verlauf und Export.
+- **Meldungen der Agents** zum Entfernen und Freischalten erscheinen ohne unsichtbare Zeichen, ihre Texte stehen in Anführungszeichen. `itsh-cockpit-agent status` zeigt Fehlertexte ohne Steuerzeichen und auf 300 Zeichen gekürzt.
+### Geändert
+- **RustDesk-Passwort:** Es zählt nur noch als gesetzt, wenn RustDesk es bestätigt. Antwortet der Dienst noch nicht, versuchen Agent und Setup es bis zu 45 Sekunden lang erneut. Hat RustDesk es nicht übernommen, schlägt der Auftrag mit Grund fehl, und das bisherige Passwort bleibt im Cockpit.
+- **Schild „nicht bestätigt“:** Es steht bei „RustDesk-Eingänge“ und auf der Systemseite, wenn RustDesk das Passwort beim Setup nicht bestätigt hat. Das Setup zeigt die ID trotzdem an und bittet darum, sie auch telefonisch durchzugeben.
+- **SSH-Schlüssel schon vorhanden:** Unter Windows meldet der Agent nur noch Erfolg, wenn der SSH-Server die Datei für das Konto auch annimmt.
+### Behoben
+- **Chat:** Wird ein großer Upload abgewiesen, zeigt der Chat den Grund oder führt zur Anmeldung, statt es immer wieder zu versuchen.
+- **SSH-Zugang (Windows):** Ein abgelehnter Zugang entfernt nicht mehr die gemeinsame Schlüsselzeile eines anderen Zugangs.
+- **Systemliste:** Nach einem Kundenwechsel zählt sie für den neuen Kunden nur Aufträge seit dem Wechsel.
+- **Audit-Log:** Benutzer anlegen, ändern und löschen, Einwilligungen, Passwort oder zweiten Faktor zurücksetzen und das Ausscheiden eines Globalen Admins werden nur zusammen mit dem Eintrag gespeichert.
+- **Wiederherstellung:** Der Wiederherstellungstest gibt danach keinen falschen Alarm mehr.
+- **Ticket und Anhang gleichzeitig löschen** führt nicht mehr zu einem Fehler.
+- **Agent, Log-Ordner:** Ein nicht nutzbarer Log-Ordner beendet den Dienst nicht mehr, so bleibt auch der Rückfall nach einem Update möglich. Unter Windows steht der Grund in der Ereignisanzeige.
+- **Agent, Virenscanner (Windows):** Hält er ein neues Script kurz fest, wartet der Agent bis zu 2 Sekunden, statt den Job abzubrechen.
+- **Agent, SSH-Schlüssel suchen:** Eine hängende Suche startet nicht mehrfach.
+### Bewusst nicht geändert
+- **Paketsysteme** (Chocolatey, apt, dnf, yum, zypper) werden nicht eingeschränkt.
+- **RustDesk unter Linux:** Das Passwort ist beim Setzen weiter kurz für lokale Benutzer sichtbar, RustDesk bietet keinen anderen Weg.
+
 ## [0.142.0] – 2026-12-26
 Betrifft nur das Cockpit. Das Agent-Paket 0.142.0 bringt am Agent nichts Neues, es enthält alles aus 0.138.0, 0.140.0 und 0.141.0.
 ### Neu
