@@ -4,6 +4,20 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.147.0] – 2026-12-29
+Cockpit und **neues Agent-Paket**. Behebt offene Fehler: F16, F21, F23 und den größten Teil von F20.
+### Sicherheit
+- **RustDesk unter Windows (Agent und Setup-Programm):** Neue Installationen laufen über das MSI-Paket von RustDesk. Es entpackt sich nicht mehr in einen Ordner des angemeldeten Benutzers, in dem ein anderes Programm Dateien austauschen könnte. Geräte, auf denen RustDesk mit der EXE installiert wurde, bekommen weiter die EXE, denn RustDesk lehnt den Wechsel ab.
+- **Chat:** Eine Adresse kann höchstens die Hälfte der Plätze belegen, auf denen abgelehnte Uploads zu Ende gelesen werden. Im Cockpit gilt dasselbe.
+### Geändert
+- **Agent-Update, Rückfall:** Die vorherige Version bleibt liegen, bis die neue ihr erstes Inventar abgeliefert hat. Bisher reichte der erste Kontakt zum Cockpit. Außerdem zählt jetzt auch ein Start, der schon an der Konfiguration scheitert, und Windows startet den Dienst danach selbst neu. Wer inzwischen von Hand eine andere Version installiert hat, behält sie.
+- **Agent (Windows):** Er schreibt eine Warnung ins Log, wenn sein Datenordner aus einer älteren Installation nicht geschützt ist.
+### Behoben
+- **Zu große Datei im Cockpit:** Die Seite sagt gleich beim Auswählen, dass die Datei zu groß ist und was erlaubt ist. Bisher kam nach dem Hochladen eine Fehlerseite der Firewall.
+- **RustDesk aktualisieren:** Geräte, auf denen RustDesk mit dem MSI-Paket installiert wurde, ließen sich über den Agent nicht aktualisieren.
+- **Agent (Windows):** Ist der Domänencontroller nicht erreichbar, halten Abfragen zu Konten den Agent nicht mehr lange auf.
+- **Systemseite:** Der Grund eines gescheiterten Entfernens verschwindet, wenn das Entfernen abgebrochen wird.
+
 ## [0.146.0] – 2026-12-29
 Cockpit und **neues Agent-Paket**. Behebt 21 Funde des Sicherheitsscans vom 27.12.2026 (Paket 3 von 3) und drei Fehler aus den offenen Fehlern (F16 bis auf einen Rest, F18, F19). Für Freischaltungen ist das Werkzeug „ITSH Freischaltung“ ab 0.146.0 nötig.
 ### Sicherheit
