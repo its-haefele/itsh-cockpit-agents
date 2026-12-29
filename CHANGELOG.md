@@ -4,6 +4,20 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.148.0] – 2026-12-29
+Cockpit und **neues Agent-Paket**. Behebt offene Fehler: F24 bis F32.
+### Neu
+- **Software-Center, Deinstallieren nach dem Test:** Ein getestetes Paket lässt sich schon vor der Freigabe wieder deinstallieren, aber nur von den Systemen, auf denen es als Test lief. Beim Zurückziehen und Löschen nennt die Rückfrage die Systeme, auf denen es laut letztem Auftrag noch installiert ist.
+- **Software-Center, Scripte:** Die Paketliste zeigt, womit ein Script läuft: PowerShell 5.1, PowerShell 7 oder bash.
+- **Standort, Entfernung:** 0 km ist jetzt eine gültige Angabe. Nur ein leeres Feld gilt als „fehlt“. Bisher gespeicherte Nullen stehen auf „fehlt“ und müssen einmal neu eingetragen werden, weil sich nicht erkennen lässt, welche gewollt waren.
+### Geändert
+- **Software-Center, EXE und MSI:** Ein EXE- und ein MSI-Paket desselben Programms ersetzen einander nicht mehr, und „Aktualisieren“ richtet sich danach, wie das Programm installiert wurde. Das meldet der Agent ab 0.148.0; bei älteren Agents bleibt es wie bisher.
+- **Fehler 1603 bei MSI-Paketen (Agent):** Ist das Programm schon installiert, nennt die Ausgabe das als möglichen Grund und sagt, was zu tun ist.
+- **Farben der Schilder:** Blau heißt überall „läuft oder wartet, du musst nichts tun“, was gerade läuft, ist kräftiger. Orange heißt „hier muss jemand etwas tun“. Offene Jobs sind damit in Menü, Ring, Kundenzeile und beim System gleich blau. „Remote“ und „Treiber“ sind Petrol, reine Hinweise grau.
+- **Knöpfe:** Bei den RustDesk-Eingängen und beim Onboarding stehen sie in gleichmäßigen Reihen, bei einem einzigen Eingang steht „1 Eintrag“.
+### Behoben
+- **Onboarding:** „gesperrt“ verschwindet sofort nach der Freischaltung. Bisher blieb es bis zu 5 Minuten stehen.
+
 ## [0.147.0] – 2026-12-29
 Cockpit und **neues Agent-Paket**. Behebt offene Fehler: F16, F21, F23 und den größten Teil von F20.
 ### Sicherheit
