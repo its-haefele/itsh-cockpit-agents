@@ -4,6 +4,17 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.157.0] – 2027-01-01
+Cockpit, Agent und Freischalt-Werkzeug. **Neues Agent-Paket 0.157.0:** Verschlüsselung, Neustart ohne PIN und CMD-Pakete brauchen es, CMD-Pakete außerdem das neue Freischalt-Werkzeug.
+### Neu
+- **Reiter „Verschlüsselung“ am System:** zeigt je Laufwerk, ob es mit BitLocker oder LUKS verschlüsselt ist, ganz oder nur im genutzten Bereich, wie es entsperrt wird und ob das System nach einem Neustart auf eine Eingabe wartet. PIN, Passwörter und Wiederherstellungsschlüssel werden nicht gelesen.
+- **Neustart ohne BitLocker-PIN:** Wartet ein Windows-System beim Start auf PIN, Passwort oder USB-Stick, ist bei „Neu starten“ der Haken „einmal ohne PIN starten“ gesetzt. Der Schutz pausiert kurz vor dem Neustart für genau einen Start. Klappt das nicht, wird der Neustart abgebrochen. Bei LUKS warnt das Cockpit nur.
+- **Skill für KI:** Im Software-Center gibt es neben dem Leitfaden den Button „Skill für KI“. Die ZIP-Datei bringt Claude (App und Claude Code), ChatGPT und Codex bei, Softwarepakete nach dem Leitfaden zu bauen. Den Ordner für das fertige Paket bestimmt der Nutzer. Ein selbst angelegter Ordner mit einer EXE oder MSI lässt sich damit auch nachträglich passend machen.
+- **`ANGABEN.md` im Versionsordner:** „Paket anlegen“ liest Parameter, Name in der Programmliste, Herausgeber, Rückgabewerte und Höchstdauer daraus und füllt den Entwurf aus. Beim Einlesen zeigt ein Beispiel, wie der Ordner aussehen soll.
+- **CMD-Pakete:** Windows-Pakete können auch aus `Install-….cmd` und `Uninstall-….cmd` bestehen.
+### Geändert
+- **Leitfaden für Softwarepakete:** Ordner und Pakete heißen künftig `SWC_<OS>_<Produktname>_<TYP>/<Version>`, z. B. `SWC_WIN_VLC_EXE/3.0.24`. Neu sind Abschnitte für Pakete nur aus einer EXE oder MSI, für `ANGABEN.md` und für CMD. Bisherige Namen gehen weiter.
+
 ## [0.156.0] – 2026-12-31
 **Neues Agent-Paket** für das RustDesk-Setup und das Werkzeug „ITSH Freischaltung“. Der Agent selbst bringt nichts Neues gegenüber 0.148.0. Braucht das Cockpit 0.156.0.
 ### Sicherheit
