@@ -4,6 +4,13 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.156.0] – 2026-12-31
+**Neues Agent-Paket** für das RustDesk-Setup und das Werkzeug „ITSH Freischaltung“. Der Agent selbst bringt nichts Neues gegenüber 0.148.0. Braucht das Cockpit 0.156.0.
+### Sicherheit
+- **RustDesk-Setup, QuickSupport:** Startet nicht mehr mit Rechten, die über die Rückfrage von Windows gegeben wurden, sondern bittet um einen normalen Start.
+- **RustDesk-Setup, Passwort:** Der Prozess, der das Passwort setzt, ist nur noch für SYSTEM und Administratoren lesbar.
+- **ITSH Freischaltung:** Wird der Startlink ein zweites Mal benutzt, lehnt das Werkzeug ab sofort alles ab, auch eine Anfrage, die gerade noch übertragen wird.
+
 ## [0.148.0] – 2026-12-29
 Cockpit und **neues Agent-Paket**. Behebt offene Fehler: F24 bis F32.
 ### Neu
