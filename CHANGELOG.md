@@ -4,6 +4,14 @@ Alle Änderungen am ITSH Cockpit Agent seit Beginn der signierten Pakete, neuest
 Die Einträge werden beim Veröffentlichen einer Version automatisch ergänzt.
 Agents vor 0.32.0 aktualisieren sich nicht selbst und werden einmal von Hand mit `install` aktualisiert.
 
+## [0.161.0] – 2027-01-02
+Cockpit und **neues Agent-Paket**.
+### Neu
+- **Wiederherstellungsschlüssel von BitLocker im Cockpit:** Der Agent sichert sie selbst, auch von Geräten, die schon verschlüsselt sind. Im Reiter „Verschlüsselung“ steht je Laufwerk, ob der Schlüssel im Cockpit ist. Anzeigen können ihn nur Global-Admins mit 2FA. Ersetzte Schlüssel bleiben als „früher“ erhalten. Kann das Cockpit einen Schlüssel selbst nicht mehr lesen, fordert es ihn beim Gerät neu an.
+- **Befehl `bitlocker-backup` im Agent:** sichert die Schlüssel sofort und meldet, ob sie im Cockpit sind. Die neuen Softwarepakete verschlüsseln erst danach.
+### Geändert
+- **SSH-Schlüssel unter Windows:** Der Agent ändert die Schlüsseldatei jetzt selbst statt mit einem PowerShell-Script. Scheitert das Schreiben, kommt die alte Datei zurück. Alle Prüfungen sind geblieben.
+
 ## [0.157.0] – 2027-01-01
 Cockpit, Agent und Freischalt-Werkzeug. **Neues Agent-Paket 0.157.0:** Verschlüsselung, Neustart ohne PIN und CMD-Pakete brauchen es, CMD-Pakete außerdem das neue Freischalt-Werkzeug.
 ### Neu
